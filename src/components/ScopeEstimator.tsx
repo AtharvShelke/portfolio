@@ -1,18 +1,46 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
-import { Calculator, Check, ArrowRight, Sparkles, Layers, ShieldCheck, Database, Cpu } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 import type Lenis from 'lenis';
 
 const MODULES = [
-  { id: 'ai-lead-intake', label: 'Autonomous Inbound AI & Lead Attribution Engine', timeWeeks: 2, icon: Cpu, desc: 'Sub-120ms multi-channel intake, Google Gemini 2.0 intent scoring, Slack & CRM deal routing' },
-  { id: 'deterministic-llm', label: 'Deterministic LLM & Document Synthesis Pipeline', timeWeeks: 2, icon: Sparkles, desc: 'Strict runtime Zod validation, prompt engineering, structured JSON outputs, PDF protocol generation' },
-  { id: 'vector-rag', label: 'Enterprise Vector RAG & Semantic Knowledge Discovery', timeWeeks: 2, icon: Database, desc: 'High-density vector embeddings, sub-50ms hybrid search, private contextual copilots' },
-  { id: 'custom-erp', label: 'Custom Enterprise ERP & Operations Dashboard', timeWeeks: 3, icon: Layers, desc: 'Multi-warehouse stock synchronization, real-time constraint matrices, automated GST invoicing' },
-  { id: 'rbac-telemetry', label: 'Multi-Tenant RBAC Security & Telemetry Hub', timeWeeks: 1, icon: ShieldCheck, desc: 'NextAuth JWT guards, audit logging, role separation, and rate limiting' },
+  {
+    id: 'ai-lead-intake',
+    label: 'Autonomous Inbound AI & Lead Attribution Engine',
+    timeWeeks: 2,
+    desc: 'Sub-120ms multi-channel intake, Google Gemini 2.0 intent scoring, Slack and CRM deal routing',
+  },
+  {
+    id: 'deterministic-llm',
+    label: 'Deterministic LLM & Document Synthesis Pipeline',
+    timeWeeks: 2,
+    desc: 'Strict runtime Zod validation, structured JSON outputs, and automated PDF protocol generation',
+  },
+  {
+    id: 'vector-rag',
+    label: 'Enterprise Vector RAG & Knowledge Search',
+    timeWeeks: 2,
+    desc: 'Vector embeddings, sub-50ms hybrid search, and source-cited internal copilots',
+  },
+  {
+    id: 'custom-erp',
+    label: 'Custom Enterprise ERP & Operations Dashboard',
+    timeWeeks: 3,
+    desc: 'Multi-warehouse stock synchronization, rule engines, and automated GST invoicing',
+  },
+  {
+    id: 'rbac-telemetry',
+    label: 'Multi-Tenant RBAC Security & Telemetry Hub',
+    timeWeeks: 1,
+    desc: 'Role-based access control, audit logging, and API rate limiting',
+  },
 ];
 
 export default function ScopeEstimator() {
-  const [selectedModules, setSelectedModules] = useState<string[]>(['ai-lead-intake', 'deterministic-llm', 'rbac-telemetry']);
+  const [selectedModules, setSelectedModules] = useState<string[]>([
+    'ai-lead-intake',
+    'deterministic-llm',
+    'rbac-telemetry',
+  ]);
   const [timelineMode, setTimelineMode] = useState<'accelerated' | 'standard'>('standard');
 
   const toggleModule = (id: string) => {
@@ -26,177 +54,186 @@ export default function ScopeEstimator() {
     return acc + (mod ? mod.timeWeeks : 0);
   }, 0);
 
-  const calculatedWeeks = timelineMode === 'accelerated' ? Math.max(2, Math.ceil(totalWeeks * 0.7)) : totalWeeks;
+  const calculatedWeeks =
+    selectedModules.length === 0
+      ? 0
+      : timelineMode === 'accelerated'
+        ? Math.max(2, Math.ceil(totalWeeks * 0.7))
+        : totalWeeks;
 
   const handleApplyToContact = () => {
+    if (selectedModules.length === 0) return;
+
     const moduleNames = selectedModules
       .map((id) => MODULES.find((m) => m.id === id)?.label)
       .filter(Boolean)
       .join(', ');
 
-    const text = `Hi Atharv, I configured an AI solution blueprint via your brochure estimator:
-- Configured AI Modules: ${moduleNames}
-- Target Timeline: ${calculatedWeeks} Weeks (${timelineMode === 'accelerated' ? 'Accelerated Sprint' : 'Standard Sprint'})
-- Required SLAs: Zero hallucination, sub-150ms execution
-Let's schedule a technical architecture scoping session.`;
+    const text = `Hi Atharv, I configured a solution scope via the estimator:
+- Selected modules: ${moduleNames}
+- Target timeline: ${calculatedWeeks} weeks (${timelineMode === 'accelerated' ? 'Accelerated sprint' : 'Standard cadence'})
+- Requirements: Zod-validated outputs, sub-150ms execution
+Let's schedule a technical scoping call.`;
 
     const messageBox = document.getElementById('message') as HTMLTextAreaElement | null;
     const subjectBox = document.getElementById('subject') as HTMLInputElement | null;
-    if (messageBox) {
-      messageBox.value = text;
-    }
-    if (subjectBox) {
-      subjectBox.value = `AI Solution Scope (${selectedModules.length} Modules)`;
-    }
+    if (messageBox) messageBox.value = text;
+    if (subjectBox) subjectBox.value = `AI Solution Scope (${selectedModules.length} modules)`;
 
     const contactSection = document.getElementById('contact');
     if (contactSection) {
       const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
       if (lenis) {
-        lenis.scrollTo(contactSection, { offset: -70, duration: 1.2 });
+        lenis.scrollTo(contactSection, { offset: -72, duration: 1.0 });
       } else {
         contactSection.scrollIntoView({ behavior: 'smooth' });
       }
     }
   };
 
-
   return (
-    <section id="estimator" className="py-24 bg-surface relative overflow-hidden border-t border-b border-white/5">
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-4xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-mono mb-4">
-              <Calculator className="w-3.5 h-3.5" />
-              <span>Interactive AI Scoping Engine</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-display font-bold uppercase tracking-tight text-text">
-              AI Solution{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-amber-300 to-accent">
-                Estimator
-              </span>
-            </h2>
-            <div className="w-16 h-1 bg-accent mx-auto mt-4 mb-4" />
-            <p className="text-text-muted text-sm sm:text-base font-light max-w-xl mx-auto">
-              Configure your desired AI capabilities and systems to calculate estimated turnaround time, recommended cloud architecture, and delivery cadence.
+    <section id="estimator" className="py-20 sm:py-24 bg-bg border-t border-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-border">
+          <div>
+            <p className="text-xs font-mono text-text-subtle mb-2">
+              Project scoping
             </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-text">
+              AI solution estimator
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Modules Selector */}
-            <div className="lg:col-span-7 space-y-3">
-              <p className="text-xs font-mono uppercase tracking-widest text-text-muted mb-2">
-                Select Architectural Modules:
-              </p>
-              {MODULES.map((mod) => {
-                const isSelected = selectedModules.includes(mod.id);
-                const Icon = mod.icon;
-                return (
-                  <div
-                    key={mod.id}
-                    onClick={() => toggleModule(mod.id)}
-                    className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-4 ${
+          <p className="text-sm sm:text-base text-text-muted max-w-md leading-relaxed">
+            Select the modules you need to estimate delivery duration and pre-fill your technical inquiry.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Module Checkboxes */}
+          <div className="lg:col-span-7 space-y-3">
+            <p className="text-xs font-mono text-text-subtle mb-2">
+              Architectural modules
+            </p>
+            {MODULES.map((mod) => {
+              const isSelected = selectedModules.includes(mod.id);
+              return (
+                <button
+                  key={mod.id}
+                  type="button"
+                  role="checkbox"
+                  aria-checked={isSelected}
+                  onClick={() => toggleModule(mod.id)}
+                  className={`w-full p-4 rounded-xl border text-left transition-colors duration-150 flex items-start gap-3.5 cursor-pointer ${
+                    isSelected
+                      ? 'bg-surface-hover border-border-strong'
+                      : 'bg-surface border-border hover:border-border-strong'
+                  }`}
+                >
+                  <span
+                    className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 border transition-colors ${
                       isSelected
-                        ? 'bg-accent/10 border-accent/40 shadow-[0_4px_20px_rgba(242,125,38,0.1)]'
-                        : 'glass-card hover:border-white/20'
+                        ? 'bg-accent border-accent text-bg'
+                        : 'border-border-strong bg-bg-deep text-transparent'
+                    }`}
+                    aria-hidden="true"
+                  >
+                    <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
+                  </span>
+
+                  <span className="flex-1 min-w-0">
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-medium text-text">{mod.label}</span>
+                      <span className="text-xs font-mono text-accent tabular-nums shrink-0">
+                        ~{mod.timeWeeks}w
+                      </span>
+                    </span>
+                    <span className="block text-xs text-text-muted mt-1 leading-relaxed">
+                      {mod.desc}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right Summary Panel */}
+          <div className="lg:col-span-5 surface-panel p-6 sm:p-8 rounded-2xl space-y-6 lg:sticky lg:top-24">
+            <h3 className="text-lg font-medium text-text">Scope summary</h3>
+
+            <div className="space-y-5 pt-4 border-t border-border">
+              <div className="flex justify-between items-center text-sm">
+                <span className="text-text-muted">Selected modules</span>
+                <span className="font-mono font-medium text-text tabular-nums">
+                  {selectedModules.length} of {MODULES.length}
+                </span>
+              </div>
+
+              <div className="space-y-2">
+                <span className="text-xs font-mono text-text-subtle block">
+                  Execution pace
+                </span>
+                <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Execution pace">
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={timelineMode === 'standard'}
+                    onClick={() => setTimelineMode('standard')}
+                    className={`h-9 px-3 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                      timelineMode === 'standard'
+                        ? 'bg-surface-hover border-accent text-text'
+                        : 'bg-bg-deep border-border text-text-muted hover:text-text'
                     }`}
                   >
-                    <div
-                      className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5 border ${
-                        isSelected
-                          ? 'bg-accent border-accent text-bg'
-                          : 'border-white/20 bg-white/5 text-transparent'
-                      }`}
-                    >
-                      <Check className="w-4 h-4 stroke-[3]" />
-                    </div>
-
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <h4 className="text-sm font-semibold text-text">{mod.label}</h4>
-                        <span className="text-[11px] font-mono text-accent shrink-0">
-                          ~{mod.timeWeeks}w
-                        </span>
-                      </div>
-                      <p className="text-xs text-text-muted font-light mt-1">{mod.desc}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Right Summary Box */}
-            <div className="lg:col-span-5 glass-panel p-6 sm:p-8 rounded-3xl border border-white/10 space-y-6 sticky top-24">
-              <h3 className="text-xl font-display font-bold text-text flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-accent" />
-                Scope Summary
-              </h3>
-
-              <div className="space-y-4 pt-4 border-t border-white/10">
-                <div className="flex justify-between items-center text-sm">
-                  <span className="text-text-muted">Selected Modules:</span>
-                  <span className="font-mono font-bold text-text">{selectedModules.length} Active</span>
-                </div>
-
-                <div className="space-y-2">
-                  <span className="text-xs text-text-muted font-mono uppercase tracking-wider block">
-                    Execution Pace:
-                  </span>
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setTimelineMode('standard')}
-                      className={`py-2 px-3 rounded-xl text-xs font-mono border transition-all ${
-                        timelineMode === 'standard'
-                          ? 'bg-accent/20 border-accent text-accent'
-                          : 'bg-white/5 border-white/10 text-text-muted'
-                      }`}
-                    >
-                      Standard Cadence
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setTimelineMode('accelerated')}
-                      className={`py-2 px-3 rounded-xl text-xs font-mono border transition-all ${
-                        timelineMode === 'accelerated'
-                          ? 'bg-accent/20 border-accent text-accent'
-                          : 'bg-white/5 border-white/10 text-text-muted'
-                      }`}
-                    >
-                      Accelerated Sprint
-                    </button>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-white/10 flex justify-between items-baseline">
-                  <div>
-                    <span className="text-xs font-mono text-text-muted uppercase tracking-wider block">
-                      Estimated Delivery
-                    </span>
-                    <span className="text-3xl font-display font-bold text-accent">
-                      {calculatedWeeks} Weeks
-                    </span>
-                  </div>
-                  <span className="text-xs font-mono text-emerald-400 bg-emerald-400/10 px-2.5 py-1 rounded-full border border-emerald-400/20">
-                    Production Ready
-                  </span>
+                    Standard cadence
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={timelineMode === 'accelerated'}
+                    onClick={() => setTimelineMode('accelerated')}
+                    className={`h-9 px-3 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                      timelineMode === 'accelerated'
+                        ? 'bg-surface-hover border-accent text-text'
+                        : 'bg-bg-deep border-border text-text-muted hover:text-text'
+                    }`}
+                  >
+                    Accelerated sprint
+                  </button>
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={handleApplyToContact}
-                className="w-full py-4 bg-text text-bg font-semibold rounded-full hover:bg-accent transition-colors flex items-center justify-center gap-2 text-sm group"
-              >
-                Apply Blueprint to Inquiry
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
-
-              <p className="text-[11px] text-text-muted/60 text-center font-mono">
-                Auto-generates technical scope in the contact section below.
-              </p>
+              <div className="pt-4 border-t border-border flex justify-between items-baseline">
+                <div>
+                  <span className="text-xs font-mono text-text-subtle block mb-1">
+                    Estimated delivery
+                  </span>
+                  <span className="text-3xl font-medium text-accent tabular-nums">
+                    {calculatedWeeks} {calculatedWeeks === 1 ? 'week' : 'weeks'}
+                  </span>
+                </div>
+                <span className="text-xs font-mono text-positive">
+                  Production ready
+                </span>
+              </div>
             </div>
+
+            <button
+              type="button"
+              onClick={handleApplyToContact}
+              disabled={selectedModules.length === 0}
+              className="w-full h-11 px-4 rounded-lg bg-accent hover:bg-accent-hover disabled:opacity-40 disabled:cursor-not-allowed text-bg font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer active:scale-[0.98]"
+            >
+              <span>Apply scope to inquiry</span>
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+            </button>
+
+            <p className="text-xs text-text-subtle text-center">
+              {selectedModules.length === 0
+                ? 'Select at least one module to generate a scope'
+                : 'Pre-fills the inquiry form below with your selected modules'}
+            </p>
           </div>
         </div>
       </div>

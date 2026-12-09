@@ -1,104 +1,64 @@
-import { useRef, useState } from 'react';
-import { motion } from 'motion/react';
 import { ArrowUpRight, Github, Linkedin, Twitter, Instagram, ShieldCheck } from 'lucide-react';
 
-const MagneticLink = ({ children, href }: { children: React.ReactNode; href: string }) => {
-  const ref = useRef<HTMLAnchorElement>(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-
-  const handleMouse = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (!ref.current) return;
-    const { clientX, clientY } = e;
-    const { height, width, left, top } = ref.current.getBoundingClientRect();
-    const middleX = clientX - (left + width / 2);
-    const middleY = clientY - (top + height / 2);
-    setPosition({ x: middleX * 0.25, y: middleY * 0.25 });
-  };
-
-  const reset = () => setPosition({ x: 0, y: 0 });
-
-  return (
-    <motion.a
-      ref={ref}
-      href={href}
-      target={href.startsWith('http') ? '_blank' : undefined}
-      rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-      onMouseMove={handleMouse}
-      onMouseLeave={reset}
-      animate={{ x: position.x, y: position.y }}
-      transition={{ type: 'spring', stiffness: 150, damping: 15, mass: 0.1 }}
-      className="w-11 h-11 rounded-full border border-border flex items-center justify-center hover:bg-accent hover:border-accent hover:text-bg transition-colors duration-300 relative z-10"
-    >
-      {children}
-    </motion.a>
-  );
-};
+const SOCIAL_LINKS = [
+  { label: 'X (Twitter)', href: 'https://x.com/Atharvdevx', icon: Twitter },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/atharvdevx/', icon: Linkedin },
+  { label: 'Instagram', href: 'https://www.instagram.com/atharv.devx/', icon: Instagram },
+  { label: 'GitHub', href: 'https://github.com/AtharvShelke', icon: Github },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-surface py-20 relative overflow-hidden border-t border-white/5">
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
+    <footer className="bg-surface border-t border-border py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
-          <div className="lg:col-span-2 space-y-6">
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <span className="w-2 h-2 rounded-full bg-accent" />
-                <span className="text-xs font-mono uppercase tracking-widest text-accent font-semibold">
-                  Atharv Studio & Systems
-                </span>
-              </div>
-              <h2 className="text-3xl font-display font-bold tracking-tight mb-3">
-                Architecting Production <span className="text-accent">AI Solutions.</span>
+          <div className="lg:col-span-2 space-y-5">
+            <div className="space-y-2">
+              <p className="text-xs font-mono text-accent">Atharv Studio</p>
+              <h2 className="text-2xl font-medium tracking-tight text-text">
+                Production AI solutions and enterprise systems
               </h2>
-              <p className="text-text-muted max-w-sm text-sm font-light leading-relaxed">
-                AI Solutions Studio &amp; systems engineering practice specializing in autonomous lead attribution engines, deterministic LLM pipelines, and custom enterprise platforms.
+              <p className="text-text-muted max-w-sm text-sm leading-relaxed">
+                Systems engineering practice focused on autonomous lead attribution, deterministic LLM pipelines, and custom operations platforms.
               </p>
             </div>
 
-            <div className="flex items-center gap-4">
-              <MagneticLink href="https://x.com/Atharvdevx">
-                <Twitter className="w-4 h-4" />
-              </MagneticLink>
-              <MagneticLink href="https://www.linkedin.com/in/atharvdevx/">
-                <Linkedin className="w-4 h-4" />
-              </MagneticLink>
-              <MagneticLink href="https://www.instagram.com/atharv.devx/">
-                <Instagram className="w-4 h-4" />
-              </MagneticLink>
-              <MagneticLink href="https://github.com/AtharvShelke">
-                <Github className="w-4 h-4" />
-              </MagneticLink>
+            <div className="flex items-center gap-2.5">
+              {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="w-9 h-9 rounded-lg surface-raised surface-interactive flex items-center justify-center text-text-muted hover:text-text"
+                >
+                  <Icon className="w-4 h-4" strokeWidth={1.5} />
+                </a>
+              ))}
             </div>
-
-            <p className="text-[11px] font-mono tracking-widest text-text-muted/50 uppercase">
-              Next.js 16 • React 19 • PostgreSQL • Production SLA Guaranteed
-            </p>
           </div>
 
           {/* Navigation */}
-          <div className="space-y-5">
-            <h3 className="text-[11px] uppercase tracking-[0.2em] text-text-muted font-mono">
-              Systems Navigation
-            </h3>
-            <ul className="space-y-2.5">
+          <div className="space-y-4">
+            <h3 className="text-xs font-mono text-text-subtle">Navigation</h3>
+            <ul className="space-y-2">
               {[
                 { label: 'Overview', href: '#home' },
-                { label: 'Enterprise Solutions', href: '#solutions' },
-                { label: 'Case Studies', href: '#work' },
-                { label: 'Execution Model', href: '#framework' },
-                { label: 'Scope Estimator', href: '#estimator' },
-                { label: 'Philosophy & DNA', href: '#about' },
-                { label: 'Technical Matrix', href: '#capabilities' },
-                { label: 'Consultation Ingestion', href: '#contact' },
+                { label: 'Solutions', href: '#solutions' },
+                { label: 'Case studies', href: '#work' },
+                { label: 'Delivery process', href: '#framework' },
+                { label: 'Scope estimator', href: '#estimator' },
+                { label: 'Experience', href: '#experience' },
+                { label: 'Contact', href: '#contact' },
               ].map(({ label, href }) => (
                 <li key={label}>
                   <a
                     href={href}
-                    className="text-sm font-light hover:text-accent transition-colors flex items-center gap-2 group w-fit"
+                    className="text-sm text-text-muted hover:text-text transition-colors inline-flex items-center gap-1"
                   >
-                    {label}
-                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <span>{label}</span>
                   </a>
                 </li>
               ))}
@@ -106,29 +66,27 @@ export default function Footer() {
           </div>
 
           {/* Resources */}
-          <div className="space-y-5">
-            <h3 className="text-[11px] uppercase tracking-[0.2em] text-text-muted font-mono">
-              Client Dossier
-            </h3>
-            <ul className="space-y-2.5">
+          <div className="space-y-4">
+            <h3 className="text-xs font-mono text-text-subtle">Resources</h3>
+            <ul className="space-y-2">
               <li>
                 <a
                   href="/Atharv_CV.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-light hover:text-accent transition-colors flex items-center gap-2 group w-fit"
+                  className="text-sm text-text-muted hover:text-text transition-colors inline-flex items-center gap-1"
                 >
-                  Technical CV (PDF)
-                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <span>Technical CV (PDF)</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                 </a>
               </li>
               <li>
                 <a
                   href="mailto:atharvshelke964@gmail.com"
-                  className="text-sm font-light hover:text-accent transition-colors flex items-center gap-2 group w-fit"
+                  className="text-sm text-text-muted hover:text-text transition-colors inline-flex items-center gap-1"
                 >
-                  Direct Scoping Request
-                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <span>Direct email</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                 </a>
               </li>
             </ul>
@@ -136,13 +94,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-text-muted text-xs font-mono">
-            &copy; {new Date().getFullYear()} Atharv Studio. All rights reserved.
-          </p>
-          <div className="text-text-muted text-xs font-mono flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>Enterprise Quality & Security Assured</span>
+        <div className="pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-text-subtle">
+          <p>&copy; {new Date().getFullYear()} Atharv Studio. All rights reserved.</p>
+          <div className="flex items-center gap-1.5">
+            <ShieldCheck className="w-3.5 h-3.5 text-positive" strokeWidth={1.5} />
+            <span>Next.js 16 · React 19 · PostgreSQL</span>
           </div>
         </div>
       </div>

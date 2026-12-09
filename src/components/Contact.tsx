@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
 import { ArrowRight, Mail, MapPin, Phone, ShieldCheck, Clock, CheckCircle2 } from 'lucide-react';
 import { TESTIMONIALS_SIGNAL } from '../constants.js';
 
@@ -9,6 +8,7 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setIsSubmitting(true);
     setSubmitStatus('idle');
 
@@ -37,56 +37,39 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-surface relative overflow-hidden border-t border-white/5">
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-          {/* Left Column: Direct Consultation Channels & Signal */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="lg:col-span-5 space-y-10"
-          >
+    <section id="contact" className="py-20 sm:py-24 bg-bg border-t border-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left Column: Direct Channels */}
+          <div className="lg:col-span-5 space-y-8">
             <div>
-              <div className="flex items-center gap-2 mb-4">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                <p className="text-xs font-mono uppercase tracking-[0.2em] text-accent">
-                  Initiate Technical Consultation
-                </p>
-              </div>
-
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold uppercase tracking-tight leading-none mb-6 text-text">
-                Let's Build <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-amber-300 to-accent">
-                  Your System.
-                </span>
+              <p className="text-xs font-mono text-text-subtle mb-2">
+                Technical consultation
+              </p>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-text mb-4">
+                Start a project scope
               </h2>
-
-              <div className="w-16 h-1 bg-accent mb-6" />
-
-              <p className="text-text-muted text-base font-light leading-relaxed">
-                Whether you're launching a new digital venture, re-architecting an ERP, or need specialized full-stack and AI engineering — let's review your specifications.
+              <p className="text-sm sm:text-base text-text-muted leading-relaxed">
+                Whether you are launching an AI pipeline, re-architecting an ERP, or need full-stack systems engineering, share your specifications below.
               </p>
 
-              <div className="mt-6 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-400/10 border border-emerald-400/20 text-xs font-mono text-emerald-400">
-                <Clock className="w-3.5 h-3.5" />
-                <span>Response Guarantee: Guaranteed Under 4 Hours · Direct Architect Access</span>
+              <div className="mt-5 inline-flex items-center gap-2 text-xs font-mono text-positive">
+                <Clock className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <span>Under 4-hour response during business hours</span>
               </div>
             </div>
 
-            {/* Direct Connect Grid */}
-            <div className="space-y-4">
+            <div className="space-y-3">
               <a
                 href="mailto:atharvshelke964@gmail.com"
-                className="p-4 rounded-2xl glass-card border border-white/10 flex items-center gap-4 hover:border-accent/40 transition-colors group"
+                className="p-4 rounded-xl surface-panel surface-interactive flex items-center gap-4 group"
               >
-                <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-bg transition-colors shrink-0">
-                  <Mail className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-lg bg-bg-deep border border-border flex items-center justify-center text-accent shrink-0">
+                  <Mail className="w-4 h-4" strokeWidth={1.5} />
                 </div>
-                <div>
-                  <p className="text-[10px] uppercase font-mono tracking-widest text-text-muted">Direct Email</p>
-                  <p className="text-sm sm:text-base font-display font-semibold text-text group-hover:text-accent transition-colors">
+                <div className="min-w-0">
+                  <p className="text-xs font-mono text-text-subtle">Email</p>
+                  <p className="text-sm font-medium text-text group-hover:text-accent transition-colors truncate">
                     atharvshelke964@gmail.com
                   </p>
                 </div>
@@ -94,64 +77,57 @@ export default function Contact() {
 
               <a
                 href="tel:+917517616955"
-                className="p-4 rounded-2xl glass-card border border-white/10 flex items-center gap-4 hover:border-accent/40 transition-colors group"
+                className="p-4 rounded-xl surface-panel surface-interactive flex items-center gap-4 group"
               >
-                <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-bg transition-colors shrink-0">
-                  <Phone className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-lg bg-bg-deep border border-border flex items-center justify-center text-accent shrink-0">
+                  <Phone className="w-4 h-4" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase font-mono tracking-widest text-text-muted">Telephone / WhatsApp</p>
-                  <p className="text-sm sm:text-base font-display font-semibold text-text group-hover:text-accent transition-colors">
+                  <p className="text-xs font-mono text-text-subtle">Phone / WhatsApp</p>
+                  <p className="text-sm font-medium text-text group-hover:text-accent transition-colors tabular-nums">
                     +91 75176 16955
                   </p>
                 </div>
               </a>
 
-              <div className="p-4 rounded-2xl glass-card border border-white/10 flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-text-muted shrink-0">
-                  <MapPin className="w-5 h-5" />
+              <div className="p-4 rounded-xl surface-panel flex items-center gap-4">
+                <div className="w-10 h-10 rounded-lg bg-bg-deep border border-border flex items-center justify-center text-text-muted shrink-0">
+                  <MapPin className="w-4 h-4" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase font-mono tracking-widest text-text-muted">Headquarters & Remote</p>
-                  <p className="text-sm sm:text-base font-display font-semibold text-text">
-                    Maharashtra, India <span className="text-xs font-mono text-text-muted font-normal">· Worldwide Remote</span>
+                  <p className="text-xs font-mono text-text-subtle">Location</p>
+                  <p className="text-sm font-medium text-text">
+                    Maharashtra, India · Remote worldwide
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Client Testimonial Snippet */}
             {TESTIMONIALS_SIGNAL.length > 0 && (
-              <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
-                <p className="text-xs text-text-muted italic leading-relaxed">
+              <blockquote className="p-5 rounded-xl surface-panel space-y-2">
+                <p className="text-sm text-text-muted leading-relaxed">
                   "{TESTIMONIALS_SIGNAL[0].quote}"
                 </p>
-                <div className="text-[11px] font-mono text-accent">
+                <footer className="text-xs font-mono text-text-subtle">
                   — {TESTIMONIALS_SIGNAL[0].author}, {TESTIMONIALS_SIGNAL[0].role}
-                </div>
-              </div>
+                </footer>
+              </blockquote>
             )}
-          </motion.div>
+          </div>
 
-          {/* Right Column: Ingestion Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="lg:col-span-7 glass-panel p-8 sm:p-12 rounded-3xl border border-white/10"
-          >
-            <div className="mb-8">
-              <h3 className="text-2xl sm:text-3xl font-display font-bold text-text mb-2">
-                Book Technical Architecture Session
+          {/* Right Column: Inquiry Form */}
+          <div className="lg:col-span-7 surface-panel p-6 sm:p-8 lg:p-10 rounded-2xl">
+            <div className="mb-6 pb-6 border-b border-border">
+              <h3 className="text-xl sm:text-2xl font-medium text-text mb-1.5">
+                Book a 20-minute architecture session
               </h3>
-              <p className="text-sm text-text-muted font-light">
-                Discuss your AI pipeline, autonomous lead triage, or enterprise ERP directly with Atharv. Zero sales pressure, 100% technical architectural focus.
+              <p className="text-sm text-text-muted">
+                Direct technical review with Atharv. No agency handoffs.
               </p>
             </div>
 
             <form
-              className="space-y-6"
+              className="space-y-5"
               action="https://api.web3forms.com/submit"
               method="POST"
               onSubmit={handleSubmit}
@@ -159,81 +135,88 @@ export default function Contact() {
               <input
                 type="hidden"
                 name="access_key"
-                value={import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "YOUR_ACCESS_KEY_HERE"}
+                value={import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'YOUR_ACCESS_KEY_HERE'}
               />
               <input type="hidden" name="redirect" value="false" />
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label htmlFor="name" className="text-[11px] font-mono uppercase tracking-wider text-text-muted">
-                    Your Name / Organization
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label htmlFor="name" className="block text-xs font-medium text-text-muted">
+                    Name or organization
                   </label>
                   <input
                     name="name"
                     type="text"
                     id="name"
                     required
-                    className="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-accent text-sm font-light text-text transition-colors"
-                    placeholder="e.g. Alex Vance, Retail Dynamics"
+                    className="w-full h-11 bg-bg-deep border border-border rounded-lg px-3.5 text-sm text-text placeholder:text-text-subtle focus:outline-none focus:border-accent transition-colors"
+                    placeholder="Alex Vance, Retail Dynamics"
                   />
                 </div>
 
-                <div className="space-y-2">
-                  <label htmlFor="email" className="text-[11px] font-mono uppercase tracking-wider text-text-muted">
-                    Business Email
+                <div className="space-y-1.5">
+                  <label htmlFor="email" className="block text-xs font-medium text-text-muted">
+                    Work email
                   </label>
                   <input
                     name="email"
                     type="email"
                     id="email"
                     required
-                    className="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-accent text-sm font-light text-text transition-colors"
+                    className="w-full h-11 bg-bg-deep border border-border rounded-lg px-3.5 text-sm text-text placeholder:text-text-subtle focus:outline-none focus:border-accent transition-colors"
                     placeholder="alex@company.com"
                   />
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <label htmlFor="subject" className="text-[11px] font-mono uppercase tracking-wider text-text-muted">
-                  Project Engagement Type
+              <div className="space-y-1.5">
+                <label htmlFor="subject" className="block text-xs font-medium text-text-muted">
+                  Engagement type
                 </label>
                 <input
                   name="subject"
                   type="text"
                   id="subject"
-                  className="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-accent text-sm font-light text-text transition-colors"
-                  placeholder="e.g. Custom ERP Build, AI Pipeline Integration, Next.js Web App"
+                  className="w-full h-11 bg-bg-deep border border-border rounded-lg px-3.5 text-sm text-text placeholder:text-text-subtle focus:outline-none focus:border-accent transition-colors"
+                  placeholder="Custom ERP build, AI pipeline integration, Next.js platform"
                 />
               </div>
 
-              <div className="space-y-2">
-                <label htmlFor="message" className="text-[11px] font-mono uppercase tracking-wider text-text-muted">
-                  Specifications & Architectural Requirements
+              <div className="space-y-1.5">
+                <label htmlFor="message" className="block text-xs font-medium text-text-muted">
+                  Requirements and timeline
                 </label>
                 <textarea
                   name="message"
                   id="message"
                   rows={5}
                   required
-                  className="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-accent text-sm font-light text-text transition-colors resize-none"
-                  placeholder="Describe your current bottleneck, target features, expected user scale, and timeline..."
+                  className="w-full bg-bg-deep border border-border rounded-lg p-3.5 text-sm text-text placeholder:text-text-subtle focus:outline-none focus:border-accent transition-colors resize-y"
+                  placeholder="Describe the bottleneck, target capabilities, expected scale, and timeline"
                 />
               </div>
 
               {submitStatus === 'success' && (
-                <div className="p-4 rounded-xl bg-emerald-400/10 border border-emerald-400/20 text-emerald-400 text-xs font-mono flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4" /> Message sent successfully! We will reply within 24 hours.
+                <div
+                  role="status"
+                  className="p-3.5 rounded-lg bg-positive/10 border border-positive/25 text-positive text-xs font-mono flex items-center gap-2"
+                >
+                  <CheckCircle2 className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+                  <span>Specification received. Expect a response within 4 business hours.</span>
                 </div>
               )}
 
               {submitStatus === 'error' && (
-                <div className="p-4 rounded-xl bg-rose-400/10 border border-rose-400/20 text-rose-400 text-xs font-mono space-y-2">
-                  <p>Submission gateway unreachable. Please send directly via email:</p>
+                <div
+                  role="alert"
+                  className="p-3.5 rounded-lg bg-negative/10 border border-negative/25 text-negative text-xs font-mono space-y-2"
+                >
+                  <p>Submission gateway unavailable. Send your brief directly via email:</p>
                   <a
                     href="mailto:atharvshelke964@gmail.com?subject=Technical%20Consultation%20Inquiry&body=Hi%20Atharv,%20I%20would%20like%20to%20discuss%20a%20project%20inquiry."
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-400/20 hover:bg-rose-400/30 text-rose-300 font-semibold transition-colors"
+                    className="inline-flex items-center gap-1.5 underline underline-offset-4 text-text hover:text-accent"
                   >
-                    Open Pre-filled Mail Client ↗
+                    Open email client
                   </a>
                 </div>
               )}
@@ -241,24 +224,22 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="group relative px-8 py-5 bg-text text-bg font-semibold rounded-full overflow-hidden transition-all hover:shadow-[0_20px_50px_-10px_rgba(242,125,38,0.35)] w-full flex items-center justify-center gap-3 text-base disabled:opacity-50"
+                className="w-full h-11 px-5 rounded-lg bg-accent hover:bg-accent-hover disabled:opacity-50 disabled:cursor-not-allowed text-bg font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer active:scale-[0.98]"
               >
-                <span className="relative z-10 flex items-center gap-2">
-                  {isSubmitting ? 'Transmitting...' : 'Transmit Technical Specification'}
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
-                </span>
-                <div className="absolute inset-0 bg-accent origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out z-0" />
+                <span>{isSubmitting ? 'Sending...' : 'Send technical inquiry'}</span>
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </button>
 
-              <div className="flex items-center justify-center gap-4 text-[11px] font-mono text-text-muted/60 text-center">
-                <span className="flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> NDA / IP Protected
+              <div className="flex items-center justify-center gap-3 text-xs font-mono text-text-subtle">
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-positive" strokeWidth={1.5} />
+                  <span>NDA protected</span>
                 </span>
-                <span>•</span>
-                <span>Direct Lead Architect Contact</span>
+                <span>·</span>
+                <span>Direct architect response</span>
               </div>
             </form>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

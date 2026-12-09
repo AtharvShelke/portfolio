@@ -1,6 +1,6 @@
 {
-  "name": "Atharv | AI Solutions Architect",
-  "short_name": "Atharv",
+  "name": "Atharv Shelke · atharv.devx",
+  "short_name": "atharv.devx",
   "icons": [
     {
       "src": "/favicon-192x192.png",
@@ -13,7 +13,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#07080B",
-  "background_color": "#07080B",
+  "theme_color": "#0E1113",
+  "background_color": "#0E1113",
   "display": "standalone"
 }
