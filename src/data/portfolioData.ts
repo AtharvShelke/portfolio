@@ -173,7 +173,7 @@ export const CAPABILITIES: CapabilityCategory[] = [
   },
   {
     index: '05',
-    title: 'Enterprise Integrations',
+    title: 'Infrastructure & Enterprise Integrations',
     enables: 'Connects core applications with payments, messaging, and external systems.',
     description:
       'Integrating third-party APIs, authentication providers, and webhook-driven workflows so internal tools stay synchronized with external services.',
@@ -188,6 +188,22 @@ export const CAPABILITIES: CapabilityCategory[] = [
       { id: 'pc-builder-erp', name: 'PC Builder & Retail ERP' },
     ],
   },
+  {
+    index: '06',
+    title: 'Interactive Frontend Experiences',
+    enables: 'Makes complex product workflows responsive, accessible, and clear.',
+    description: 'Designing responsive interfaces that connect predictable client state with reliable server workflows.',
+    practices: [
+      'Accessible component design and responsive layouts',
+      'Optimistic data fetching and client state synchronization',
+      'Purposeful motion and scroll-driven storytelling in this portfolio',
+    ],
+    stack: ['React', 'TypeScript', 'TanStack Query', 'Zustand', 'GSAP', 'Motion'],
+    relatedProjects: [
+      { id: 'readr', name: 'Readr' },
+      { id: 'pc-builder-erp', name: 'PC Builder & Retail ERP' },
+    ],
+  },
 ];
 
 export const SELECTED_PROJECTS: EngineeringProject[] = [
@@ -199,7 +215,7 @@ export const SELECTED_PROJECTS: EngineeringProject[] = [
     domain: 'AI Workflow & B2B SaaS',
     year: '2025',
     image: '/project-images/lead-copilot.png',
-    imageAlt: 'LeadCopilot inbound lead qualification and routing interface',
+    imageAlt: 'LeadCopilot product website with a lead qualification and routing demonstration',
     problem:
       'Inbound B2B inquiries from multiple forms and channels often sit unreviewed in spreadsheets, causing delayed responses and manual qualification overhead.',
     role: 'Sole Full-Stack & AI Engineer — designed the ingestion pipeline, AI scoring contracts, Redis queue handling, and operator dashboard.',
@@ -228,7 +244,7 @@ export const SELECTED_PROJECTS: EngineeringProject[] = [
     domain: 'Enterprise Operations & ERP',
     year: '2024',
     image: '/project-images/enrich.png',
-    imageAlt: 'Enrich Kitchen Studio centralized inventory and operations dashboard',
+    imageAlt: 'Enrich Kitchen Studio public-facing furniture and interiors website',
     problem:
       'A growing custom furniture and kitchen studio tracked raw materials, supplier orders, and client quotes across disconnected spreadsheets, creating stock mismatches and slow invoicing.',
     role: 'Full-Stack Software Engineer — led requirement discovery with studio operators, designed the data model, RBAC permissions, and billing workflows.',
@@ -256,7 +272,7 @@ export const SELECTED_PROJECTS: EngineeringProject[] = [
     domain: 'E-Commerce & Inventory Systems',
     year: '2024',
     image: '/project-images/ecommerce.png',
-    imageAlt: 'PC Builder storefront and enterprise ERP operations console',
+    imageAlt: 'PC Builder computer hardware storefront',
     problem:
       'Hardware buyers frequently ordered incompatible components (socket, wattage, or physical clearance mismatches), while back-office staff struggled with manual stock sync and GST invoicing.',
     role: 'Full-Stack Engineer (Commercial Contract) — architected both the customer-facing configurator and the internal inventory/billing console.',
@@ -314,7 +330,7 @@ export const SELECTED_PROJECTS: EngineeringProject[] = [
     domain: 'Knowledge Platform & SaaS',
     year: '2024',
     image: '/project-images/readr-library.png',
-    imageAlt: 'Readr digital library search and reading tracker interface',
+    imageAlt: 'Readr digital library with reading progress and AI reading companion',
     problem:
       'Large digital catalogs often suffer from sluggish search queries and fragmented reading progress state across sessions.',
     role: 'Full-Stack Engineer — designed the PostgreSQL indexing strategy, client state synchronization, and responsive reading interface.',

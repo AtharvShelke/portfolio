@@ -8,12 +8,12 @@
   /* Editorial Engineering Palette */
   --color-bg: #0E1113;
   --color-bg-deep: #090B0D;
-  --color-surface: #1E2226;
+  --color-surface: #161B1D;
   --color-surface-hover: #252A2F;
-  --color-surface-light: #F8F9FA;
-  --color-text: #F8F9FA;
+  --color-surface-light: #F8FAF9;
+  --color-text: #F8FAF9;
   --color-text-dark: #0E1113;
-  --color-text-muted: #9CA3AF;
+  --color-text-muted: #AAB2B0;
   --color-text-subtle: #6B7280;
   --color-accent: #D9F99D;
   --color-accent-hover: #ECFCCB;

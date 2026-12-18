@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react';
-import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'motion/react';
-import { Download, X, FileText, ExternalLink } from 'lucide-react';
+import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
+import { motion, AnimatePresence } from "motion/react";
+import { Download, X, FileText, ExternalLink } from "lucide-react";
 
 interface ResumeDrawerProps {
   isOpen: boolean;
@@ -16,41 +16,42 @@ export default function ResumeDrawer({ isOpen, onClose }: ResumeDrawerProps) {
   useEffect(() => {
     if (isOpen) {
       lastActiveElementRef.current = document.activeElement as HTMLElement;
-      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-      document.body.style.overflow = 'hidden';
+      const scrollbarWidth =
+        window.innerWidth - document.documentElement.clientWidth;
+      document.body.style.overflow = "hidden";
       if (scrollbarWidth > 0) {
         document.body.style.paddingRight = `${scrollbarWidth}px`;
       }
     } else {
-      document.body.style.overflow = '';
-      document.body.style.paddingRight = '';
+      document.body.style.overflow = "";
+      document.body.style.paddingRight = "";
     }
 
     return () => {
-      document.body.style.overflow = '';
-      document.body.style.paddingRight = '';
+      document.body.style.overflow = "";
+      document.body.style.paddingRight = "";
     };
   }, [isOpen]);
 
   // Focus Trap & Escape Dismissal
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => {
+      const focusTimer = setTimeout(() => {
         const firstFocusable = drawerRef.current?.querySelector<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
         );
         firstFocusable?.focus();
       }, 50);
 
       const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') {
+        if (e.key === "Escape") {
           onClose();
           return;
         }
 
-        if (e.key === 'Tab' && drawerRef.current) {
+        if (e.key === "Tab" && drawerRef.current) {
           const focusables = drawerRef.current.querySelectorAll<HTMLElement>(
-            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
           );
           if (focusables.length === 0) return;
 
@@ -71,9 +72,10 @@ export default function ResumeDrawer({ isOpen, onClose }: ResumeDrawerProps) {
         }
       };
 
-      window.addEventListener('keydown', handleKeyDown);
+      window.addEventListener("keydown", handleKeyDown);
       return () => {
-        window.removeEventListener('keydown', handleKeyDown);
+        clearTimeout(focusTimer);
+        window.removeEventListener("keydown", handleKeyDown);
         lastActiveElementRef.current?.focus();
       };
     }
@@ -97,10 +99,14 @@ export default function ResumeDrawer({ isOpen, onClose }: ResumeDrawerProps) {
           {/* Slide-In Drawer Panel */}
           <motion.div
             key="drawer-panel"
-            initial={{ opacity: 0, x: '100%' }}
+            ref={drawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="resume-drawer-title"
+            initial={{ opacity: 0, x: "100%" }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: '100%' }}
-            transition={{ type: 'spring', damping: 25, stiffness: 220 }}
+            exit={{ opacity: 0, x: "100%" }}
+            transition={{ type: "spring", damping: 25, stiffness: 220 }}
             className="fixed top-0 right-0 bottom-0 z-[130] w-full max-w-3xl bg-surface border-l border-border shadow-2xl flex flex-col pointer-events-auto"
           >
             {/* Header */}
@@ -110,10 +116,15 @@ export default function ResumeDrawer({ isOpen, onClose }: ResumeDrawerProps) {
                   <FileText className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 id="resume-drawer-title" className="text-lg sm:text-xl font-display font-bold text-text">
+                  <h3
+                    id="resume-drawer-title"
+                    className="text-lg sm:text-xl font-display font-bold text-text"
+                  >
                     Curriculum Vitae Preview
                   </h3>
-                  <p className="text-xs text-text-muted font-mono">Atharv_CV.pdf</p>
+                  <p className="text-xs text-text-muted font-mono">
+                    Atharv_CV.pdf
+                  </p>
                 </div>
               </div>
 
@@ -138,13 +149,7 @@ export default function ResumeDrawer({ isOpen, onClose }: ResumeDrawerProps) {
             </div>
 
             {/* Body PDF Viewer */}
-            <div
-              ref={drawerRef}
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="resume-drawer-title"
-              className="flex-1 p-4 sm:p-6 bg-bg flex flex-col focus:outline-none"
-            >
+            <div className="flex-1 p-4 sm:p-6 bg-bg flex flex-col focus:outline-none">
               <div className="w-full h-full rounded-2xl border border-border/60 overflow-hidden bg-[#121215] relative flex flex-col">
                 <iframe
                   src="/Atharv_CV.pdf#toolbar=0"
@@ -170,6 +175,6 @@ export default function ResumeDrawer({ isOpen, onClose }: ResumeDrawerProps) {
         </>
       )}
     </AnimatePresence>,
-    document.body
+    document.body,
   );
 }
