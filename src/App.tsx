@@ -7,19 +7,22 @@ import {
   useState,
 } from "react";
 import { MotionConfig } from "motion/react";
+import { flushSync } from "react-dom";
 import ScrollProgress from "./components/ScrollProgress";
 import {
   About,
-  CaseStudy,
-  Contact,
-  Footer,
   Hero,
   Navbar,
   Work,
 } from "./components/portfolio/EditorialPortfolio";
+import CaseStudyJourney from "./components/portfolio/CaseStudyJourney";
 import TechnicalExpertise from "./components/portfolio/TechnicalExpertise";
 import CareerJourney from "./components/portfolio/CareerJourney";
 import PhilosophyJourney from "./components/portfolio/PhilosophyJourney";
+import {
+  ClosingContact,
+  ClosingFooter,
+} from "./components/portfolio/ClosingSequence";
 import {
   SELECTED_PROJECTS,
   TECHNICAL_DEPTH_TOPICS,
@@ -35,7 +38,8 @@ export default function App() {
   const [hash, setHash] = useState(getHash);
   const [resume, setResume] = useState(false);
   const [topic, setTopic] = useState(TECHNICAL_DEPTH_TOPICS[0].id);
-  const project = SELECTED_PROJECTS.find((p) => hash === `#/work/${p.id}`);
+  const casePath = hash.slice(1).split("#")[0];
+  const project = SELECTED_PROJECTS.find((p) => casePath === `/work/${p.id}`);
   const previousPage = useRef<string | null>(null);
   const mainRef = useEditorialMotion(project?.id || "home");
   const openResume = useCallback(() => setResume(true), []);
@@ -81,14 +85,67 @@ export default function App() {
           ? event.target.closest<HTMLAnchorElement>("a[href^='#']")
           : null;
       const href = anchor?.getAttribute("href");
-      if (!href || anchor?.target === "_blank" || href.startsWith("#/")) return;
+      if (!href || anchor?.target === "_blank") return;
+      if (href.startsWith("#/")) {
+        const nextProject = SELECTED_PROJECTS.find(
+          (item) => href === `#/work/${item.id}`,
+        );
+        if (
+          !nextProject ||
+          !previousPage.current ||
+          previousPage.current === "home" ||
+          previousPage.current === nextProject.id ||
+          prefersReducedMotion() ||
+          typeof document.startViewTransition !== "function"
+        )
+          return;
+
+        event.preventDefault();
+        stopAnchorScroll();
+        const outgoing = anchor?.querySelector<HTMLElement>(
+          "[data-next-preview]",
+        );
+        outgoing?.style.setProperty(
+          "view-transition-name",
+          "case-product-preview",
+        );
+        const transition = document.startViewTransition(() => {
+          window.history.pushState(null, "", href);
+          flushSync(() => setHash(href));
+          window.scrollTo({ top: 0, behavior: "instant" });
+          const incoming = Array.from(
+            document.querySelectorAll<HTMLElement>("[data-case-preview]"),
+          ).find((element) => element.getBoundingClientRect().width > 0);
+          incoming?.style.setProperty(
+            "view-transition-name",
+            "case-product-preview",
+          );
+        });
+        void transition.finished
+          .catch(() => {})
+          .finally(() => {
+            outgoing?.style.removeProperty("view-transition-name");
+            document
+              .querySelectorAll<HTMLElement>("[data-case-preview]")
+              .forEach((element) =>
+                element.style.removeProperty("view-transition-name"),
+              );
+          });
+        return;
+      }
       const target = document.getElementById(href.slice(1));
       if (!target) return; // Cross-route anchors are handled by the hashchange listener.
       event.preventDefault();
       scrollTween?.kill();
-      if (window.location.hash !== href)
-        window.history.pushState(null, "", href);
-      setHash(href);
+      // Keep the case-study route when using its in-page chapter navigation.
+      const currentPage = previousPage.current;
+      const destination =
+        currentPage && currentPage !== "home" && target.closest(".case-study")
+          ? `#/work/${currentPage}${href}`
+          : href;
+      if (window.location.hash !== destination)
+        window.history.pushState(null, "", destination);
+      setHash(destination);
       if (event.detail === 0) {
         if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
         target.focus({ preventScroll: true });
@@ -148,7 +205,10 @@ export default function App() {
     const frame = requestAnimationFrame(() => {
       previousPage.current = page;
       if (project) {
-        window.scrollTo({ top: 0, behavior: "instant" });
+        const chapter = hash.slice(1).split("#")[1];
+        const target = chapter ? document.getElementById(chapter) : null;
+        if (target) target.scrollIntoView({ behavior: "instant" });
+        else window.scrollTo({ top: 0, behavior: "instant" });
         mainRef.current?.focus({ preventScroll: true });
       } else {
         document
@@ -174,7 +234,11 @@ export default function App() {
       <ScrollProgress />
       <main ref={mainRef} id="main-content" tabIndex={-1}>
         {project ? (
-          <CaseStudy project={project} onTopic={setTopic} />
+          <CaseStudyJourney
+            key={project.id}
+            project={project}
+            onTopic={setTopic}
+          />
         ) : (
           <>
             <Hero onTopic={setTopic} />
@@ -183,11 +247,11 @@ export default function App() {
             <TechnicalExpertise activeTopic={topic} onTopic={setTopic} />
             <CareerJourney />
             <PhilosophyJourney />
-            <Contact onResume={openResume} />
+            <ClosingContact onResume={openResume} />
           </>
         )}
       </main>
-      <Footer />
+      <ClosingFooter caseStudy={!!project} />
       {resume && (
         <Suspense fallback={null}>
           <ResumeDrawer isOpen={resume} onClose={closeResume} />

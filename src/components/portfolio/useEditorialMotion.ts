@@ -93,6 +93,45 @@ export function useEditorialMotion(route: string) {
         );
       });
 
+      elements(".case-product-copy").forEach((copy) => {
+        reveal(
+          copy,
+          Array.from(
+            copy.querySelectorAll<HTMLElement>(
+              ":scope > .section-label, :scope > h1, :scope > h2, :scope > h3, :scope > .case-lead, :scope > .case-story-body, :scope > .stack, :scope > .project-links, :scope > .case-explore-link",
+            ),
+          ),
+          22,
+        );
+      });
+      elements(".case-system-chapter").forEach((chapter) => {
+        const copy = chapter.querySelector<HTMLElement>("div");
+        if (copy)
+          reveal(chapter, Array.from(copy.children) as HTMLElement[], 18);
+      });
+      elements(".case-decision").forEach((decision) =>
+        reveal(decision, Array.from(decision.children) as HTMLElement[], 16),
+      );
+      elements(".case-result .case-grid").forEach((grid) =>
+        reveal(grid, Array.from(grid.children) as HTMLElement[], 22),
+      );
+      elements(".case-next-preview").forEach((preview) => {
+        gsap.fromTo(
+          preview,
+          { clipPath: "inset(12% 8% 12% 8%)" },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            ease: "none",
+            scrollTrigger: {
+              trigger: preview,
+              start: "top 90%",
+              end: "top 50%",
+              scrub: true,
+            },
+          },
+        );
+      });
+
       elements(".capability-chapter-copy").forEach((chapter) => {
         reveal(
           chapter,
@@ -158,16 +197,37 @@ export function useEditorialMotion(route: string) {
           { yPercent: 105 },
           {
             yPercent: 0,
-            duration: 0.85,
-            stagger: 0.11,
-            ease: "power3.out",
-            clearProps: "transform",
-            scrollTrigger: { trigger: headline, start: "top 86%", once: true },
+            duration: 0.72,
+            stagger: 0.14,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: headline,
+              start: "top 94%",
+              end: "top 35%",
+              scrub: true,
+            },
           },
         );
       });
       elements(".contact-bottom").forEach((bottom) => {
         reveal(bottom, Array.from(bottom.children) as HTMLElement[], 20);
+      });
+      elements(".conversation-panel").forEach((panel) => {
+        gsap.fromTo(
+          panel,
+          { y: 28, opacity: 0.7 },
+          {
+            y: 0,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: panel,
+              start: "top 94%",
+              end: "top 48%",
+              scrub: true,
+            },
+          },
+        );
       });
 
       const architecture = root.querySelector<HTMLElement>(

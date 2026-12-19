@@ -1,14 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUp,
-  ArrowUpRight,
-  Check,
-  Copy,
-  Menu,
-  X,
-} from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import {
   SELECTED_PROJECTS,
   SITE_IDENTITY,
@@ -142,7 +133,7 @@ function Label({ children }: { children: ReactNode }) {
 function Stack({ values }: { values: string[] }) {
   return <p className="stack">{values.join(" / ")}</p>;
 }
-function ProjectImage({
+export function ProjectImage({
   project,
   eager = false,
   showcase = false,
@@ -168,7 +159,7 @@ function ProjectImage({
     </div>
   );
 }
-function ProjectLinks({ project }: { project: EngineeringProject }) {
+export function ProjectLinks({ project }: { project: EngineeringProject }) {
   return (
     <div className="project-links">
       {project.liveUrl && (
@@ -515,240 +506,5 @@ export function Work() {
         </div>
       </div>
     </section>
-  );
-}
-
-export function Contact({ onResume }: { onResume: () => void }) {
-  const [copied, setCopied] = useState(false);
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 2500);
-    return () => clearTimeout(timer);
-  }, [copied]);
-  return (
-    <section id="contact" className="contact-section section-spacing">
-      <div className="shell">
-        <Label>Contact</Label>
-        <h2 className="contact-headline">
-          <span className="contact-line">
-            <span>Have something</span>
-          </span>
-          <span className="contact-line">
-            <span>worth building?</span>
-          </span>
-          <span className="contact-line">
-            <em>Let's talk.</em>
-          </span>
-        </h2>
-        <div className="contact-bottom">
-          <div>
-            <p>
-              For engineering roles, product collaborations, or ambitious
-              software ideas.
-            </p>
-            <a className="contact-email" href={`mailto:${SITE_IDENTITY.email}`}>
-              {SITE_IDENTITY.email} <ArrowUpRight size={22} />
-            </a>
-            <button
-              className="copy-email"
-              aria-label={copied ? "Email copied" : "Copy email"}
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(SITE_IDENTITY.email);
-                  setCopied(true);
-                } catch {
-                  window.location.href = `mailto:${SITE_IDENTITY.email}`;
-                }
-              }}
-            >
-              {copied ? <Check size={16} /> : <Copy size={16} />}
-              <span role="status">
-                {copied ? "Email copied" : "Copy email"}
-              </span>
-            </button>
-          </div>
-          <div className="contact-channels">
-            {SITE_IDENTITY.socials.map((s) => (
-              <a key={s.label} href={s.href} {...socialAttrs}>
-                {s.label}
-                <ArrowUpRight size={18} />
-              </a>
-            ))}
-            <button onClick={onResume}>
-              Résumé <ArrowUpRight size={18} />
-            </button>
-            <a href={`tel:${SITE_IDENTITY.phone.replace(/\s+/g, "")}`}>
-              {SITE_IDENTITY.phone}
-              <ArrowUpRight size={18} />
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-export function Footer() {
-  return (
-    <footer className="site-footer">
-      <div className="shell">
-        <a className="wordmark" href="#home">
-          <span className="mark">
-            a<span>.</span>
-          </span>
-          atharv.devx
-        </a>
-        <span>© {new Date().getFullYear()} Atharv Shelke</span>
-        <a href="#home" className="text-action">
-          Back to top <ArrowUp size={16} />
-        </a>
-      </div>
-    </footer>
-  );
-}
-
-export function CaseStudy({
-  project,
-  onTopic,
-}: {
-  project: EngineeringProject;
-  onTopic: (id: string) => void;
-}) {
-  const architectureLayers: Record<string, string[]> = {
-    leadcopilot: [
-      "Webhook intake",
-      "Redis task queue",
-      "Gemini + Zod validation",
-      "Slack / CRM dispatch",
-    ],
-    "enrich-hub": [
-      "Next.js operator interface",
-      "NextAuth role boundaries",
-      "Prisma + MongoDB",
-      "Inventory / billing workflows",
-    ],
-    "pc-builder-erp": [
-      "React configurator",
-      "Compatibility validation",
-      "PostgreSQL stock transactions",
-      "Razorpay / GST billing",
-    ],
-    obsidian: [
-      "Biometric inputs",
-      "TypeScript baseline calculations",
-      "Gemini + Zod validation",
-      "Protocol / PDF output",
-    ],
-    readr: [
-      "Next.js reading interface",
-      "TanStack Query + Zustand",
-      "PostgreSQL / Supabase",
-      "Catalog / reading progress",
-    ],
-  };
-  const deliveredCapabilities: Record<string, string> = {
-    leadcopilot:
-      "The application brings incoming inquiries, qualification and routing into one automated workflow. Queued intake and validated outputs let the operator dashboard work with consistent lead records.",
-    "enrich-hub":
-      "Studio operators can manage stock, supplier orders, quotes and invoices through a centralized workflow with role-scoped reporting.",
-    "pc-builder-erp":
-      "Buyers can configure compatible hardware before checkout, while staff have a connected workflow for stock, purchasing and GST billing.",
-    obsidian:
-      "Users can generate structured training and nutrition protocols from calculated biometric baselines, then export the resulting plan as a PDF.",
-    readr:
-      "Readers can search the indexed catalog, manage personal collections and continue tracking reading progress through the responsive library interface.",
-  };
-  const next =
-    SELECTED_PROJECTS[
-      (SELECTED_PROJECTS.indexOf(project) + 1) % SELECTED_PROJECTS.length
-    ];
-  return (
-    <article className="case-study">
-      <section className="dark-section case-intro">
-        <div className="shell">
-          <a className="back-link" href="#work">
-            ← Selected work
-          </a>
-          <Label>
-            {project.domain} / {project.year}
-          </Label>
-          <h1>{project.name}</h1>
-          <p className="case-lead">{project.tagline}</p>
-          <ProjectLinks project={project} />
-          <ProjectImage project={project} eager />
-        </div>
-      </section>
-      <section className="light-section section-spacing">
-        <div className="shell case-grid">
-          <div>
-            <Label>Context & objectives</Label>
-            <h2>What needed to change.</h2>
-          </div>
-          <div>
-            <p>{project.problem}</p>
-            <h3>Product experience</h3>
-            <p>{project.tagline}</p>
-            <h3>My contribution</h3>
-            <p>{project.role}</p>
-            <Stack values={project.stack} />
-          </div>
-        </div>
-      </section>
-      <section className="dark-section section-spacing">
-        <div className="shell case-grid">
-          <div>
-            <Label>Architecture</Label>
-            <h2>Engineering the system.</h2>
-          </div>
-          <div>
-            <p>{project.architecture}</p>
-            <div className="case-architecture" aria-label="Architecture layers">
-              {architectureLayers[project.id]?.map((layer) => (
-                <div className="architecture-layer" key={layer}>
-                  {layer}
-                </div>
-              ))}
-            </div>
-            <h3>Key workflows</h3>
-            <ul>
-              {project.features.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
-            <h3>Decisions & trade-offs</h3>
-            <ol>
-              {project.decisions.map((d) => (
-                <li key={d}>{d}</li>
-              ))}
-            </ol>
-            <a
-              className="case-link"
-              href="#depth"
-              onClick={() => onTopic(project.depthTopicId)}
-            >
-              Explore {project.depthTopicLabel} <ArrowUpRight size={18} />
-            </a>
-          </div>
-        </div>
-      </section>
-      <section className="light-section section-spacing">
-        <div className="shell case-grid">
-          <div>
-            <Label>Final product</Label>
-            <h2>Designed for the workflow.</h2>
-          </div>
-          <div>
-            <p>{deliveredCapabilities[project.id]}</p>
-            <ProjectLinks project={project} />
-          </div>
-        </div>
-      </section>
-      <a className="next-project" href={caseHref(next.id)}>
-        <div className="shell">
-          <span>Next case study</span>
-          <strong>{next.name}</strong>
-          <ArrowUpRight size={42} />
-        </div>
-      </a>
-    </article>
   );
 }
