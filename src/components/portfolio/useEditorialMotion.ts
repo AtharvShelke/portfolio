@@ -37,43 +37,49 @@ export function useEditorialMotion(route: string) {
       elements(".section-head").forEach((header) => {
         reveal(header, Array.from(header.children) as HTMLElement[], 36);
       });
-      elements("#about").forEach((about) => {
-        const statement = about.querySelector<HTMLElement>(".statement")!;
-        const emphasis = statement.querySelector("em");
-        gsap.fromTo(
-          statement,
-          { y: 32, opacity: 0.6 },
-          {
-            y: 0,
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: about,
-              start: "top 88%",
-              end: "top 38%",
-              scrub: true,
+      // Non-desktop fallback for #about (desktop uses a pinned scrubbed scene below).
+      const isDesktopRoomy =
+        window.matchMedia("(min-width: 1024px) and (min-height: 740px)")
+          .matches && route === "home";
+      if (!isDesktopRoomy) {
+        elements("#about").forEach((about) => {
+          const statement = about.querySelector<HTMLElement>(".statement")!;
+          const emphasis = statement.querySelector("em");
+          gsap.fromTo(
+            statement,
+            { y: 32, opacity: 0.6 },
+            {
+              y: 0,
+              opacity: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: about,
+                start: "top 88%",
+                end: "top 38%",
+                scrub: true,
+              },
             },
-          },
-        );
-        gsap.fromTo(
-          emphasis,
-          { "--statement-progress": 0 },
-          {
-            "--statement-progress": 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: statement,
-              start: "top 84%",
-              end: "bottom 54%",
-              scrub: true,
+          );
+          gsap.fromTo(
+            emphasis,
+            { "--statement-progress": 0 },
+            {
+              "--statement-progress": 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: statement,
+                start: "top 84%",
+                end: "bottom 54%",
+                scrub: true,
+              },
             },
-          },
-        );
-        const body = about.querySelector<HTMLElement>(".about-body")!;
-        reveal(body, Array.from(body.children) as HTMLElement[]);
-        const meta = about.querySelector<HTMLElement>(".about-meta")!;
-        reveal(meta, [meta], 12);
-      });
+          );
+          const body = about.querySelector<HTMLElement>(".about-body")!;
+          reveal(body, Array.from(body.children) as HTMLElement[]);
+          const meta = about.querySelector<HTMLElement>(".about-meta")!;
+          reveal(meta, [meta], 12);
+        });
+      }
 
       elements(".project-showcase").forEach((project) => {
         const copy = project.querySelector<HTMLElement>(".project-info")!;
@@ -354,6 +360,115 @@ export function useEditorialMotion(route: string) {
             },
           );
         }
+
+        // Landing section pin-scroll choreography (desktop roomy viewports only).
+        if (route !== "home" || !desktop) return;
+
+        // Pin #about in the viewport and scrub its editorial narrative beats.
+        const aboutSection = root.querySelector<HTMLElement>("#about");
+        if (aboutSection) {
+          const statement =
+            aboutSection.querySelector<HTMLElement>(".statement");
+          const emphasis = statement?.querySelector("em") ?? null;
+          const bodyItems = Array.from(
+            aboutSection.querySelectorAll<HTMLElement>(".about-body > p"),
+          );
+          const meta = aboutSection.querySelector<HTMLElement>(".about-meta");
+
+          const aboutTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: aboutSection,
+              start: "top top+=64",
+              end: "+=75%",
+              pin: true,
+              pinSpacing: true,
+              scrub: 0.45,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          if (statement) {
+            aboutTl.fromTo(
+              statement,
+              { y: 28, opacity: 0.55 },
+              { y: 0, opacity: 1, duration: 0.28, ease: "power2.out" },
+              0,
+            );
+          }
+          if (emphasis) {
+            aboutTl.fromTo(
+              emphasis,
+              { "--statement-progress": 0 },
+              { "--statement-progress": 1, duration: 0.45, ease: "none" },
+              0.12,
+            );
+          }
+          if (bodyItems.length) {
+            aboutTl.fromTo(
+              bodyItems,
+              { y: 22, opacity: 0.35 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.3,
+                stagger: 0.12,
+                ease: "power2.out",
+              },
+              0.28,
+            );
+          }
+          if (meta) {
+            aboutTl.fromTo(
+              meta,
+              { y: 14, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.22, ease: "power2.out" },
+              0.62,
+            );
+          }
+          // Subtle hold beat before releasing into the next section.
+          aboutTl.to({}, { duration: 0.16 });
+        }
+
+        // Curtain-pin each remaining landing section at its bottom edge so the next
+        // section glides cleanly over it without breaking inner sticky sidebars
+        // or double-pinning #about.
+        const pinSections: Array<{ selector: string; dimTarget: string }> = [
+          { selector: "#home", dimTarget: ".hero-shell" },
+          { selector: "#work", dimTarget: ":scope > .shell" },
+          { selector: "#capabilities", dimTarget: ":scope > .shell" },
+          { selector: "#experience", dimTarget: ":scope > .shell" },
+          { selector: "#philosophy", dimTarget: ":scope > .shell" },
+          { selector: "#contact", dimTarget: ":scope > .shell" },
+        ];
+
+        pinSections.forEach(({ selector, dimTarget }) => {
+          const section = root.querySelector<HTMLElement>(selector);
+          if (!section) return;
+
+          ScrollTrigger.create({
+            trigger: section,
+            start: "bottom bottom",
+            end: () => `+=${window.innerHeight}`,
+            pin: true,
+            pinSpacing: false,
+            invalidateOnRefresh: true,
+          });
+
+          const content = section.querySelector<HTMLElement>(dimTarget);
+          if (content) {
+            gsap.to(content, {
+              opacity: 0.72,
+              ease: "none",
+              scrollTrigger: {
+                trigger: section,
+                start: "bottom bottom",
+                end: () => `+=${window.innerHeight}`,
+                scrub: true,
+                invalidateOnRefresh: true,
+              },
+            });
+          }
+        });
       },
     );
 
